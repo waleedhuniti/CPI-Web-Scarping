@@ -1,11 +1,14 @@
-"""Everything Emirates for one week, in the Google Chrome installed on this PC. One file, nothing else needed.
+"""Everything Emirates for one week, in the Google Chrome installed on this PC (Scrapling stealth mode, allowed for
+emirates.com and emiratesholidays.com in CLAUDE.md). One file, nothing else needed.
 
-Once:   pip install playwright openpyxl pillow
+Once:   pip install "scrapling[fetchers]" openpyxl pillow      then: scrapling install
 Run:    python emirates_pc.py                       (tickets 18-25 Dec, holidays 18-22 Dec 2026)
         python emirates_pc.py 2027-01-08 2027-01-15 2027-01-08 2027-01-12     (ticket out/back, check-in/out)
 
 1. Emirates flights (automatic): one-way economy search per leg on emirates.com; per day the lowest and highest
    fare over the flights shown. If the site shows a human check, do it yourself in the window; the script waits.
+   If an automatic search fails, the script asks you to finish that search in the window, then reads the fares;
+   a copy of the failed page goes to emirates_debug/ (send that folder back so the search can be fixed).
 2. Emirates Holidays (you search, the script records): for each hotel the console says what to search.
    When the holiday total is on screen press Enter; accept the price it read (Enter) or type the right one.
    s = hotel not offered, q = stop (running again continues where you stopped).
@@ -17,7 +20,7 @@ import re
 import sys
 import time
 
-from playwright.sync_api import sync_playwright
+from scrapling.fetchers import StealthySession
 
 ROUTES = ["DEL", "LHR", "RUH", "KHI", "JFK", "CMB", "BKK", "IST", "CAI", "AMM"]
 HOTELS = [  # (office sheet row, city, hotel, extra night: the Emirates flight lands the next day)
@@ -59,8 +62,7 @@ def click_box(page, selector, text=None):
 
 
 def search_leg(page, frm, to, day):
-    """One-way economy search on emirates.com; returns the results page text, or 'REFUSED'."""
-    page.goto("https://www.emirates.com/ae/english/", wait_until="domcontentloaded", timeout=90000)
+    """One-way economy search on the loaded emirates.com home page; returns the results page text, or 'REFUSED'."""
     page.wait_for_timeout(3000)
     if "accessrestricted" in page.url:
         return "REFUSED"
@@ -73,7 +75,13 @@ def search_leg(page, frm, to, day):
         page.keyboard.press("Control+A"); page.keyboard.press("Backspace")
         page.keyboard.type(code, delay=120); page.wait_for_timeout(1500)
         page.keyboard.press("Enter"); page.wait_for_timeout(1000)
-    click_box(page, "label", "One way"); page.wait_for_timeout(800)
+    one_way = page.evaluate("""() => { const t = e => (e.innerText || e.value || e.getAttribute('aria-label') || '').trim().toLowerCase();
+        const e = [...document.querySelectorAll('label, button, span, a, input, [role=radio], [role=tab]')]
+          .filter(e => ['one way', 'one-way', 'oneway'].includes(t(e)) && e.getBoundingClientRect().width > 0)[0];
+        if (!e) return false; e.click(); return true; }""")
+    if not one_way:
+        raise RuntimeError("one-way option not found")
+    page.wait_for_timeout(800)
     y, m, d = (int(x) for x in day.split("-"))
     click_box(page, f'button[data-string="{d}{m - 1}{y}"]'); page.wait_for_timeout(1200)   # day + zero-based month + year
     click_box(page, "button.js-widget-submit", "Search flights")
@@ -103,48 +111,79 @@ def fares(text):
     return {"lowest": min(price.values()), "highest": max(price.values()), "flights": price} if price else None
 
 
-def collect_flights(ctx, out_d, back_d, res):
-    page = ctx.new_page()
+def save_page(page, key):
+    """A copy of the page when a search fails, so the search code can be fixed from it (send the folder back)."""
+    d = os.path.join(HERE, "emirates_debug"); os.makedirs(d, exist_ok=True)
+    page.screenshot(path=os.path.join(d, key + ".png"))
+    open(os.path.join(d, key + ".html"), "w", encoding="utf-8").write(page.content())
+
+
+def by_hand(page, frm, to, day):
+    """Fallback: you finish the search in the window, the script reads the fares shown."""
+    print(f"   Please search it yourself in the Chrome window: one way, economy, 1 adult, {frm} -> {to}, {day}")
+    if input("   When the flights and prices are on screen press Enter (s = skip this leg): ").strip().lower() == "s":
+        return ""
+    return page.inner_text("body")
+
+
+def collect_flights(session, out_d, back_d, res, save):
     for ap in ROUTES:
         for leg, frm, to, day in (("out", "DXB", ap, out_d), ("back", ap, "DXB", back_d)):
             key = f"{ap}_{leg}"
             if key in res and "lowest" in res[key]:
                 continue
+            got = {}
+
+            def act(page):
+                try:
+                    text = search_leg(page, frm, to, day)
+                    if text == "REFUSED":
+                        got["refused"] = True
+                        print("   emirates.com refused this search (access restricted)")
+                except Exception as e:
+                    print(f"   automatic search failed: {str(e)[:120]}")
+                    save_page(page, key)
+                    text = ""
+                got["text"] = by_hand(page, frm, to, day) if text in ("", "REFUSED") else text
+                return page
+
             try:
-                text = search_leg(page, frm, to, day)
-                r = {"note": "emirates.com refused the search (access restricted)"} if text == "REFUSED" else fares(text) or {"note": "no fares read"}
+                session.fetch("https://www.emirates.com/ae/english/", page_action=act)
             except Exception as e:
-                r = {"note": f"search failed: {str(e)[:120]}"}
+                print(f"   page did not open: {str(e)[:120]}")
+            r = fares(got.get("text", "")) or {"note": "emirates.com refused the search (access restricted)" if got.get("refused")
+                                               else "no fares read (search failed or skipped)"}
             res[key] = {"day": day, **r}
             print(key, day, r.get("lowest"), r.get("highest"), r.get("note", ""), flush=True)
-            yield
-    page.close()
+            save()
 
 
-def collect_holidays(ctx, ci, co, res, shots):
-    page = ctx.new_page()
-    page.goto("https://www.emiratesholidays.com/ae_en", wait_until="domcontentloaded", timeout=90000)
-    for row, city, hotel, extra in HOTELS:
-        key = str(row)
-        if key in res:
-            continue
-        out = plus_day(co, extra)
-        print(f"\nRow {row}: {city} | {hotel}\n  Search: flight + hotel from Dubai, {ci} to {out}, 1 adult, Emirates flight,"
-              "\n  Bed & Breakfast if offered (else the cheapest board), the cheapest room of that board.")
-        ans = input("  Total on screen? Enter = read it, s = not offered, q = stop: ").strip().lower()
-        if ans == "q":
-            return
-        if ans == "s":
-            res[key] = {"city": city, "hotel": hotel, "note": "not offered on Emirates Holidays for these dates"}
-        else:
-            read = [float(x.replace(",", "")) for x in PRICE.findall(page.inner_text("body"))]
-            guess = max(read) if read else None
-            typed = input(f"  Read AED {guess}. Enter = keep it, or type the right total: ").strip().replace(",", "")
-            shot = os.path.join(shots, f"{row:02d}.png")
-            page.screenshot(path=shot)
-            res[key] = {"city": city, "hotel": hotel, "checkin": ci, "checkout": out,
-                        "total": float(typed) if typed else guess, "typed": bool(typed), "url": page.url, "screenshot": shot}
-        yield
+def collect_holidays(session, ci, co, res, shots, save):
+    def act(page):
+        for row, city, hotel, extra in HOTELS:
+            key = str(row)
+            if key in res:
+                continue
+            out = plus_day(co, extra)
+            print(f"\nRow {row}: {city} | {hotel}\n  Search: flight + hotel from Dubai, {ci} to {out}, 1 adult, Emirates flight,"
+                  "\n  Bed & Breakfast if offered (else the cheapest board), the cheapest room of that board.")
+            ans = input("  Total on screen? Enter = read it, s = not offered, q = stop: ").strip().lower()
+            if ans == "q":
+                break
+            if ans == "s":
+                res[key] = {"city": city, "hotel": hotel, "note": "not offered on Emirates Holidays for these dates"}
+            else:
+                read = [float(x.replace(",", "")) for x in PRICE.findall(page.inner_text("body"))]
+                guess = max(read) if read else None
+                typed = input(f"  Read AED {guess}. Enter = keep it, or type the right total: ").strip().replace(",", "")
+                shot = os.path.join(shots, f"{row:02d}.png")
+                page.screenshot(path=shot)
+                res[key] = {"city": city, "hotel": hotel, "checkin": ci, "checkout": out,
+                            "total": float(typed) if typed else guess, "typed": bool(typed), "url": page.url, "screenshot": shot}
+            save()
+        return page
+
+    session.fetch("https://www.emiratesholidays.com/ae_en", page_action=act)
 
 
 def workbook(path, res):
@@ -179,17 +218,12 @@ def main(out_d="2026-12-18", back_d="2026-12-25", ci="2026-12-18", co="2026-12-2
     shots = os.path.join(HERE, f"emirates_{ci}_shots")
     os.makedirs(shots, exist_ok=True)
     save = lambda: json.dump(res, open(state, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    with sync_playwright() as p:
-        chrome = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {"channel": "chrome"}
-        ctx = p.chromium.launch_persistent_context(os.path.join(HERE, "emirates_chrome_profile"), headless=False,
-                                                   no_viewport=True, locale="en-US", **chrome)
+    with StealthySession(headless=False, real_chrome=True, locale="en-US", timeout=120000,
+                         user_data_dir=os.path.join(HERE, "emirates_chrome_profile")) as session:
         if "--holidays-only" not in sys.argv:
-            for _ in collect_flights(ctx, out_d, back_d, res["flights"]):
-                save()
+            collect_flights(session, out_d, back_d, res["flights"], save)
         if "--flights-only" not in sys.argv:
-            for _ in collect_holidays(ctx, ci, co, res["holidays"], shots):
-                save()
-        ctx.close()
+            collect_holidays(session, ci, co, res["holidays"], shots, save)
     out = os.path.join(HERE, f"emirates_{ci}_{back_d}.xlsx")
     workbook(out, res)
     print("\nDone:", out)

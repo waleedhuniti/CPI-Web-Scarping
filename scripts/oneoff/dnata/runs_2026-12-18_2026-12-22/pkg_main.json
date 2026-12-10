@@ -277,5 +277,30 @@
   "flight": "EK0215 08:30 / EK0216 15:50",
   "flight_delta": 1455.6,
   "total": 14634.6
+ },
+ "34": {
+  "row": 34,
+  "city": "Makkah",
+  "sheet_name": "Movenpick Hajar Tower (Umrah)",
+  "destination": "Makkah, Saudi Arabia (531)",
+  "board_rule": "Bed & Breakfast",
+  "hotel_found": "Movenpick Hotel & Residences Hajar Tower Makkah",
+  "estab_id": "1750320",
+  "stars": 5,
+  "board": "Bed And Breakfast",
+  "package_default": 6364.6,
+  "default_flight": "Gulf Air / Gulf Air / Gulf Air / Gulf Air",
+  "flight": "EK0801 04:45 / EK0802 08:30",
+  "flight_delta": 289.7,
+  "total": 6654.3
+ },
+ "35": {
+  "row": 35,
+  "city": "Makkah",
+  "sheet_name": "Fairmont Makkah Clock Royal Tower (Umrah)",
+  "destination": "Makkah, Saudi Arabia (531)",
+  "seen_names": [],
+  "board_rule": "cheapest (no B&B)",
+  "note": "hotel not found on dnata for these dates"
  }
 }

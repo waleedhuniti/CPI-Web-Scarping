@@ -1,7 +1,8 @@
 """Everything Emirates for one week, in the Google Chrome installed on this PC (Scrapling stealth mode, allowed for
 emirates.com and emiratesholidays.com in CLAUDE.md). One file, nothing else needed.
 
-Once:   pip install "scrapling[fetchers]" openpyxl pillow      then: scrapling install
+Once:   pip install "scrapling[fetchers]" openpyxl pillow
+        (no "scrapling install": the script uses the Google Chrome already on this PC)
 Run:    python emirates_pc.py                       (tickets 18-25 Dec, holidays 18-22 Dec 2026)
         python emirates_pc.py 2027-01-08 2027-01-15 2027-01-08 2027-01-12     (ticket out/back, check-in/out)
 

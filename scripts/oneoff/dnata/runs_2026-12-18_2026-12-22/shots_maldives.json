@@ -1,0 +1,16 @@
+{
+ "20": {
+  "next_page_totals": [
+   "562",
+   "10,942",
+   "10,942"
+  ],
+  "next_url": "https://www.dnatatravel.com/holidays/flights/options?sort=PRICE_LOWEST_FIRST&checkIn=2026-12-18&checkOut=2026-12-22&destIds=65&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&flightFilters.stop=0&flightFilters.airline=Emirates&tripId=95900427-e88b-435d-b9a8-64696457f089&priceDisplayMode=2",
+  "shown_total": 9509.0,
+  "flight_delta_shown": 2091.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/20_Sun_Siyam_Olhuveli.png",
+  "page_url": "https://www.dnatatravel.com/holidays/flights/options?sort=PRICE_LOWEST_FIRST&checkIn=2026-12-18&checkOut=2026-12-22&destIds=65&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&flightFilters.stop=0&flightFilters.airline=Emirates&tripId=95900427-e88b-435d-b9a8-64696457f089&priceDisplayMode=2",
+  "nights_shown": 4,
+  "notice": "Important Notice  Choosing this flight will increase the number of nights booked for this hotel:  From Sat 19 Dec 2026 - Tue 22 Dec 2026 (3 nights)  To Fri 18 Dec 2026 - Tue 22 Dec 2026 (4 nights)  Proceed Cancel"
+ }
+}

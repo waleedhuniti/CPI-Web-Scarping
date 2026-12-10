@@ -4,6 +4,8 @@ Inputs
   cpi_all_prices  the portal's Download -> CPI file (sheet "All CPI prices"): one row per day, shop and product, with
                   columns Day, Store, Product id, Price (AED), Unit price (AED), Basket item codes (the basket items a
                   product was matched to, "011110101 | 011110102"). Both months in it.
+                  Or instead: per-store monthly prices with columns item_code, store, month (2026-10), price_official_unit
+                  (the price already in the field report's unit). Then each store counts as one product.
   field_report    the field survey as Dataiku reads it: item code, description, unit, then one price column per month.
                   Arabic headers work as pasted (رمز السلعة, وصف السلعة, وحدة بيع السلعة, أغسطس, سبتمبر, أكتوبر, نوفمبر);
                   month columns may also be named 2026-10, 2026-11.
@@ -22,7 +24,7 @@ Relatives outside 1/3..3 are left out of the index and flagged (e.g. a placehold
 Class change = geometric mean of its items' relatives (Jevons), class = first 7 digits of the item code; division
 change = geometric mean of its classes. Equal weights: the basket weights are not used.
 
-Locally: python dataiku/recipe_field_fill.py <cpi_all_prices.xlsx|csv> <field_report.csv|tsv|xlsx> <out.xlsx> [2026-10 2026-11]
+Locally: python dataiku/recipe_field_fill.py <cpi_all_prices.xlsx|csv|store_month.tsv> <field_report.csv|tsv|xlsx> <out.xlsx> [2026-10 2026-11]
 """
 import re
 import sys
@@ -97,6 +99,28 @@ def web_items(prices, m1=MONTH1, m2=MONTH2):
     return g.reset_index()
 
 
+def web_items_store_month(prices, m1=MONTH1, m2=MONTH2):
+    """Per-store monthly prices (item_code, store, month, price_official_unit) -> the same per-item table as web_items.
+
+    Each store is one observation: its relative is its m2 price over its m1 price, so only stores priced in both
+    months count (a store that joined in m2 changes nothing). Store relatives outside 1/3..3 are dropped first."""
+    p = prices.rename(columns=lambda c: str(c).strip())
+    d = pd.DataFrame({"item_code": p["item_code"].astype(str).str.strip().str.replace(r"\.0$", "", regex=True).str.zfill(9),
+                      "store": p["store"].astype(str).str.strip(), "month": p["month"].astype(str).str[:7],
+                      "price": pd.to_numeric(p["price_official_unit"], errors="coerce")})
+    d = d[(d["price"] > 0) & d["month"].isin([m1, m2])]
+    cols = ["item_code", f"web_{m1}", f"web_{m2}", "web_rel", "web_products"]
+    m = d.groupby(["item_code", "store", "month"])["price"].mean().unstack("month")
+    if m1 not in m or m2 not in m:
+        return pd.DataFrame(columns=cols)
+    m = m.dropna(subset=[m1, m2]).reset_index()
+    m["rel"] = m[m2] / m[m1]
+    m = m[m["rel"].between(1 / FAR, FAR)]
+    g = m.groupby("item_code").agg(**{f"web_{m1}": (m1, "mean"), f"web_{m2}": (m2, "mean"),
+                                      "web_rel": ("rel", gmean), "web_products": ("rel", "size")})
+    return g.reset_index()
+
+
 def combine(field, web, m1=MONTH1, m2=MONTH2):
     it = field.merge(web, on="item_code", how="left")
     it["web_products"] = it["web_products"].fillna(0).astype(int)
@@ -159,7 +183,9 @@ def item_table(it, m1=MONTH1, m2=MONTH2):
 
 
 def run(prices, field, m1=MONTH1, m2=MONTH2):
-    it = combine(read_field(field, m1, m2), web_items(prices, m1, m2), m1, m2)
+    cols = {str(c).strip() for c in prices.columns}
+    web = web_items_store_month(prices, m1, m2) if "price_official_unit" in cols else web_items(prices, m1, m2)
+    it = combine(read_field(field, m1, m2), web, m1, m2)
     return item_table(it, m1, m2), division_table(it)
 
 
@@ -172,8 +198,12 @@ def _read(path, **kw):
 if __name__ == "__main__" and len(sys.argv) >= 4:
     m1, m2 = (sys.argv[4], sys.argv[5]) if len(sys.argv) >= 6 else (MONTH1, MONTH2)
     src = sys.argv[1]
-    prices = pd.read_excel(src, sheet_name="All CPI prices", dtype={"Basket item codes": str}) if src.endswith(".xlsx") \
-        else pd.read_csv(src, dtype={"Basket item codes": str}, encoding="utf-8-sig")
+    if src.endswith(".xlsx"):
+        sheets = pd.read_excel(src, sheet_name=None, dtype={"Basket item codes": str, "item_code": str})
+        prices = sheets.get("All CPI prices", next(iter(sheets.values())))
+    else:
+        prices = pd.read_csv(src, sep="\t" if src.endswith(".tsv") else ",", dtype={"Basket item codes": str, "item_code": str},
+                             encoding="utf-8-sig")
     items, divs = run(prices, _read(sys.argv[2], dtype={0: str}), m1, m2)
     with pd.ExcelWriter(sys.argv[3]) as w:
         divs.to_excel(w, sheet_name="division_cpi", index=False)

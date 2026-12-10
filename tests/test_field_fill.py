@@ -40,3 +40,22 @@ def test_field_fill_hand_calculated():
     assert math.isclose(d.loc["01", "combined_change_pct"], round(exp01, 2), abs_tol=0.006)
     assert math.isclose(d.loc["03", "combined_change_pct"], 10.0)
     assert d.loc["01", "from_web"] == 2 and d.loc["01", "from_field"] == 1 and d.loc["01", "no_price"] == 1
+
+
+def test_store_month_input():
+    """Per-store monthly prices: a store priced only in November is ignored, a 6x jump at one store is dropped."""
+    import pandas as pd
+    from math import isclose, sqrt
+    s = pd.DataFrame({
+        "item_code": ["11110101", "11110101", "11110101", "11110101", "11110101", "11120101", "11120101", "11120101", "11120101"],
+        "store": ["carrefour", "carrefour", "lulu", "lulu", "spinneys", "lulu", "lulu", "carrefour", "carrefour"],
+        "month": ["2026-10", "2026-11", "2026-10", "2026-11", "2026-11", "2026-10", "2026-11", "2026-10", "2026-11"],
+        "price_official_unit": [10, 11, 20, 25, 99, 10, 12, 10, 60],
+    })
+    field = pd.DataFrame({"رمز السلعة": ["011110101", "011120101"], "وصف السلعة": ["a", "b"], "وحدة بيع السلعة": ["kg", "kg"],
+                          "أكتوبر": ["10", "10"], "نوفمبر": ["10", "10"]})
+    items, divs = rf.run(s, field)
+    rel = dict(zip(items["item_code"], items["relative"]))
+    assert isclose(rel["011110101"], sqrt(1.1 * 1.25), rel_tol=1e-5)
+    assert isclose(rel["011120101"], 1.2, rel_tol=1e-5)
+    assert list(items["web_products"]) == [2, 1]

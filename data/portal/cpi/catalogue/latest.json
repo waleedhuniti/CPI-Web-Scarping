@@ -1,0 +1,43 @@
+{
+ "date": "2026-11-03",
+ "rows": 15460,
+ "photos": 14866,
+ "groups": {
+  "food": "Food & groceries",
+  "household": "Household & cleaning",
+  "personal": "Personal care & health",
+  "electronics": "Electronics, phones & accessories",
+  "clothing": "Clothing & shoes",
+  "other": "Transport, recreation & education"
+ },
+ "counts": {
+  "clothing": 3338,
+  "food": 3284,
+  "household": 2780,
+  "personal": 1843,
+  "electronics": 2859,
+  "other": 1356
+ },
+ "stores": {
+  "Splash (Centrepoint)": 231,
+  "Centrepoint (Centrepoint)": 104,
+  "Babyshop (Centrepoint)": 131,
+  "Shoexpress (Centrepoint)": 94,
+  "Shoe Mart (Centrepoint)": 261,
+  "Lulu": 5581,
+  "Max": 887,
+  "Sharaf DG": 1578,
+  "Zara": 760,
+  "Carrefour": 5833
+ },
+ "rows_asset": "d58095cb04c9e407d98d5b155babaa82",
+ "history_asset": "130d23f2eb91107d62e61f47eaf40e9a",
+ "thumbs_assets": {
+  "food": "6e1216cceff7088aa21f04f28dd236df",
+  "household": "6c50f9df373e21ebb2898f6100ee9169",
+  "personal": "021de269ecd0321b19aab31db94044f1",
+  "electronics": "131ad95aac4b97c095fa94ba25b07b35",
+  "clothing": "4e1a6be9448ff6ec0fa9b452819be168",
+  "other": "59d11d0777ae4703b012b8deb8dacc3b"
+ }
+}

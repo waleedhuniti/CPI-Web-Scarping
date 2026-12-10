@@ -1,0 +1,14 @@
+series_id,commodity,first_actual_period,first_actual_value,unit,carried_back_from,carried_back_to,source_of_first_value,replaced_by,note
+naphtha,Naphtha,2026-10,895.49125,USD/T,2024-01,2026-09,Trading Economics commodities table (our daily capture),,no free history found
+titanium,Titanium,2026-09,43.5,CNY/KG,2024-01,2026-08,Trading Economics commodities table (our daily capture),,USGS annual only
+aluminum_alloy,Aluminum Alloy,2026-09,23520.0,CNY/T,2024-01,2026-08,Trading Economics commodities table (our daily capture),,no free licensed series
+eggs_ch,Eggs CH,2026-10,3463.322581,CNY/T,2024-01,2026-09,Trading Economics commodities table (our daily capture),,no free licensed series
+rhodium,Rhodium,2026-10,9107.258065,USD/t oz.,2024-01,2026-09,Trading Economics commodities table (our daily capture),,USGS annual only
+bitumen,Bitumen,2026-09,4568.0,CNY/T,2024-01,2026-08,Trading Economics commodities table (our daily capture),,no free licensed series
+phosphorus,Phosphorus,2026-09,1021.0,CNY/T,2024-01,2026-08,Trading Economics commodities table (our daily capture),,no free licensed series
+soda_ash,Soda Ash,2026-10,1041.129032,CNY/T,2024-01,2026-09,Trading Economics commodities table (our daily capture),,USGS annual only
+tellurium,Tellurium,2026-09,798.5,CNY/Kg,2024-01,2026-08,Trading Economics commodities table (our daily capture),,USGS annual only
+magnesium,Magnesium,2026-09,16750.0,CNY/T,2024-01,2026-08,Trading Economics commodities table (our daily capture),,USGS annual only
+gallium,Gallium,2026-09,1740.0,CNY/Kg,2024-01,2026-08,Trading Economics commodities table (our daily capture),,USGS annual only
+germanium,Germanium,2026-09,27250.0,CNY/Kg,2024-01,2026-08,Trading Economics commodities table (our daily capture),,USGS annual only
+indium,Indium,2026-09,5250.0,CNY/Kg,2024-01,2026-08,Trading Economics commodities table (our daily capture),,USGS annual only

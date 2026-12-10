@@ -5,3 +5,21 @@ __pycache__/
 .env
 storage/
 apify_storage/
+data/thumbs/
+data/exports/*.xlsx
+data/catalogue/*/thumbs.json
+data/catalogue/*/catalogue.json
+data/exports/*_screenshots.zip
+scripts/oneoff/dnata/runs_*/*.log
+scripts/oneoff/dnata/runs_*/shots/
+scripts/oneoff/dnata/cmp/
+scripts/oneoff/dnata/maldives_next_*.txt
+data/exports/CPI_basket_*_Oct.csv
+data/exports/catalogue_daily_prices_*
+scripts/oneoff/dnata/ek_debug/
+
+
+data/state/
+
+# Excel files the PC runners write (sent to the user, like data/exports)
+scripts/oneoff/dnata/out/

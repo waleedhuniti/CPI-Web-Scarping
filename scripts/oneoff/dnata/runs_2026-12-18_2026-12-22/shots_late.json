@@ -1,0 +1,34 @@
+{
+ "14": {
+  "shown_total": 5946.0,
+  "flight_delta_shown": 1729.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/14_Holiday_Inn_Bangkok_Silom.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/320684?sort=PRICE_LOWEST_FIRST&tripId=44652aeb-df96-4ff1-a3b5-21ab035a6aa9&checkIn=2026-12-18&checkOut=2026-12-23&destIds=364&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 5,
+  "notice": "Important Notice  Choosing this flight will increase the number of nights booked for this hotel:  From Sat 19 Dec 2026 - Wed 23 Dec 2026 (4 nights)  To Fri 18 Dec 2026 - Wed 23 Dec 2026 (5 nights)  Proceed Cancel"
+ },
+ "17": {
+  "shown_total": 10965.0,
+  "flight_delta_shown": 4092.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/17_Traders_Hotel_Kuala_Lumpur.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/321298?sort=PRICE_LOWEST_FIRST&tripId=cf10df17-6e09-4d7b-858f-5d2da52bc2cb&checkIn=2026-12-18&checkOut=2026-12-23&destIds=485&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "18": {
+  "shown_total": 9522.0,
+  "flight_delta_shown": 4092.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/18_Dorsett_Kuala_Lumpur.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/218579?sort=PRICE_LOWEST_FIRST&tripId=44e596df-6c4b-4f3b-86ac-185c49179267&checkIn=2026-12-18&checkOut=2026-12-23&destIds=485&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "19": {
+  "shown_total": 10007.0,
+  "flight_delta_shown": 4092.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/19_The_Royale_Chulan_Kuala_Lumpur.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/1670773?sort=PRICE_LOWEST_FIRST&tripId=99a3459d-7047-454f-a7c4-f5b42a00289c&checkIn=2026-12-18&checkOut=2026-12-23&destIds=485&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ }
+}

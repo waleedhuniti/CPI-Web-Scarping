@@ -30,5 +30,69 @@
   "page_url": "https://www.dnatatravel.com/holidays/hotels/123600?sort=PRICE_LOWEST_FIRST&tripId=6e7a7e75-a7d0-4d0c-aca6-461b4176b2e6&checkIn=2026-12-18&checkOut=2026-12-22&destIds=25943&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
   "nights_shown": 4,
   "notice": null
+ },
+ "11": {
+  "shown_total": 7593.0,
+  "flight_delta_shown": 212.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/11_Holiday_Inn_Munich_City_Centre_.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/113055?sort=PRICE_LOWEST_FIRST&tripId=29c23a18-7c82-4bc5-bc81-63a9035fc914&checkIn=2026-12-18&checkOut=2026-12-22&destIds=462&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "24": {
+  "shown_total": 3679.0,
+  "flight_delta_shown": 485.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/24_Corp_Amman_Hotel.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/3778112?sort=PRICE_LOWEST_FIRST&tripId=64a25616-570a-467e-adc1-d90eccd9c4e3&checkIn=2026-12-18&checkOut=2026-12-22&destIds=311&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "25": {
+  "shown_total": 4473.0,
+  "flight_delta_shown": 485.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/25_Grand_Hyatt_Hotel.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/1431163?sort=PRICE_LOWEST_FIRST&tripId=0e11c9bb-c6d2-4fea-a756-b9773396338c&checkIn=2026-12-18&checkOut=2026-12-22&destIds=311&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "26": {
+  "shown_total": 5847.0,
+  "flight_delta_shown": 670.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/26_Le_Meridien_Cairo_Airport.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/4421918?sort=PRICE_LOWEST_FIRST&tripId=9c54573f-e1c0-4c2f-909f-1e4ebb142645&checkIn=2026-12-18&checkOut=2026-12-22&destIds=199&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "28": {
+  "shown_total": 5202.0,
+  "flight_delta_shown": 670.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/28_Holiday_Inn_Cairo_City_Stars.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/749512?sort=PRICE_LOWEST_FIRST&tripId=be550dc6-8f03-4f83-80e4-d86daf6b5e8b&checkIn=2026-12-18&checkOut=2026-12-22&destIds=199&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "30": {
+  "shown_total": 11553.0,
+  "flight_delta_shown": 1456.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/30_Hilton_Los_Angeles_Airport_Hotel.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/871463?sort=PRICE_LOWEST_FIRST&tripId=c5780f30-75ed-4e37-a431-c668e51bf8cd&checkIn=2026-12-18&checkOut=2026-12-22&destIds=28179&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "32": {
+  "shown_total": 14635.0,
+  "flight_delta_shown": 1456.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/32_Intercontinental_Los_Angeles_Downtown.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/7939094?sort=PRICE_LOWEST_FIRST&tripId=1de5c7e0-91d9-4602-b31c-b4b58b94d0ea&checkIn=2026-12-18&checkOut=2026-12-22&destIds=28179&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "34": {
+  "shown_total": 6654.0,
+  "flight_delta_shown": 290.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/34_Movenpick_Hotel_Residences_Hajar_Tower_M.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/1750320?sort=PRICE_LOWEST_FIRST&tripId=795f25e2-c4cd-479d-b5c8-75821772b99e&checkIn=2026-12-18&checkOut=2026-12-22&destIds=531&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
  }
 }

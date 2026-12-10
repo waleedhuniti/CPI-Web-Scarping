@@ -1,0 +1,91 @@
+{
+ "DEL": {
+  "airport": "DEL",
+  "out": {
+   "date": "2026-12-19",
+   "shifted_days": 1,
+   "lowest": 1726.0,
+   "highest": 1726.0,
+   "flights": [
+    {
+     "flight": "FZ 441",
+     "dep": "2026-12-19T04:55:00",
+     "from": 1726.0,
+     "route": "DXB-DEL"
+    }
+   ]
+  },
+  "back": {
+   "date": "2026-12-26",
+   "shifted_days": 1,
+   "lowest": 1905.0,
+   "highest": 1905.0,
+   "flights": [
+    {
+     "flight": "FZ 442",
+     "dep": "2026-12-26T10:55:00",
+     "from": 1905.0,
+     "route": "DEL-DXB"
+    }
+   ]
+  }
+ },
+ "RUH": {
+  "airport": "RUH"
+ },
+ "KHI": {
+  "airport": "KHI",
+  "out": {
+   "date": "2026-12-18",
+   "shifted_days": 0,
+   "lowest": 902.0,
+   "highest": 1077.0,
+   "flights": [
+    {
+     "flight": "FZ 333",
+     "dep": "2026-12-18T06:00:00",
+     "from": 902.0,
+     "route": "DXB-KHI"
+    },
+    {
+     "flight": "FZ 329",
+     "dep": "2026-12-18T20:30:00",
+     "from": 1077.0,
+     "route": "DXB-KHI"
+    },
+    {
+     "flight": "FZ 335",
+     "dep": "2026-12-18T12:25:00",
+     "from": 1077.0,
+     "route": "DXB-KHI"
+    }
+   ]
+  },
+  "back": {
+   "date": "2026-12-25",
+   "shifted_days": 0,
+   "lowest": 760.0,
+   "highest": 760.0,
+   "flights": [
+    {
+     "flight": "FZ 334",
+     "dep": "2026-12-25T10:00:00",
+     "from": 760.0,
+     "route": "KHI-DXB"
+    },
+    {
+     "flight": "FZ 336",
+     "dep": "2026-12-25T16:25:00",
+     "from": 760.0,
+     "route": "KHI-DXB"
+    },
+    {
+     "flight": "FZ 330",
+     "dep": "2026-12-25T00:30:00",
+     "from": 760.0,
+     "route": "KHI-DXB"
+    }
+   ]
+  }
+ }
+}

@@ -41,6 +41,8 @@ HOTELS = [  # (office sheet row, city, hotel, extra night: the Emirates flight l
     (34, "Makkah", "Movenpick Hotel & Residences Hajar Tower Makkah", 0), (35, "Makkah", "Fairmont Makkah Clock Royal Tower", 0),
 ]
 PRICE = re.compile(r"AED\s*([\d,]+(?:\.\d+)?)")
+# Emirates prices a ticket in the currency of the departure country: the return legs come in INR, GBP, SAR...
+FARE = re.compile(r"\b(AED|INR|GBP|SAR|PKR|USD|LKR|THB|TRY|EGP|JOD|EUR)\s*([\d,]+(?:\.\d+)?)")
 FLIGHT = re.compile(r"\bEK\s?(\d{1,4})\b")
 CHECK = re.compile(r"(?i)press\s*(?:&|and)\s*hold|verify you are (?:a )?human|are you a robot|captcha|unusual traffic")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -94,22 +96,25 @@ def search_leg(page, frm, to, day):
         text = page.inner_text("body")
         if CHECK.search(text):
             print("   human check on screen: please do it in the Chrome window", flush=True)
-        elif FLIGHT.search(text) and PRICE.search(text):
+        elif FLIGHT.search(text) and FARE.search(text):
             page.wait_for_timeout(4000)
             return page.inner_text("body")
     return ""
 
 
 def fares(text):
-    """Cheapest economy price on each flight card (text from one EK number to the next); lowest and highest of the day."""
-    hits, price = list(FLIGHT.finditer(text)), {}
+    """Cheapest economy price on each flight card (text from one EK number to the next); lowest and highest of the day,
+    in the currency the site shows (the departure country's): converted to AED afterwards with that day's rate."""
+    hits, price, cur = list(FLIGHT.finditer(text)), {}, set()
     for i, h in enumerate(hits):
         part = text[h.start(): hits[i + 1].start() if i + 1 < len(hits) else len(text)]
         eco = part.lower().find("economy")
-        found = PRICE.findall(part[eco:] if eco >= 0 else part)
+        found = FARE.findall(part[eco:] if eco >= 0 else part)
         if found and "EK" + h.group(1) not in price:
-            price["EK" + h.group(1)] = float(found[0].replace(",", ""))
-    return {"lowest": min(price.values()), "highest": max(price.values()), "flights": price} if price else None
+            price["EK" + h.group(1)] = float(found[0][1].replace(",", "")); cur.add(found[0][0])
+    if not price:
+        return None
+    return {"currency": "/".join(sorted(cur)), "lowest": min(price.values()), "highest": max(price.values()), "flights": price}
 
 
 def save_page(page, key):
@@ -155,7 +160,7 @@ def collect_flights(session, out_d, back_d, res, save):
             r = fares(got.get("text", "")) or {"note": "emirates.com refused the search (access restricted)" if got.get("refused")
                                                else "no fares read (search failed or skipped)"}
             res[key] = {"day": day, **r}
-            print(key, day, r.get("lowest"), r.get("highest"), r.get("note", ""), flush=True)
+            print(key, day, r.get("currency", ""), r.get("lowest"), r.get("highest"), r.get("note", ""), flush=True)
             save()
 
 
@@ -192,11 +197,11 @@ def workbook(path, res):
     from openpyxl.drawing.image import Image
     wb = Workbook()
     f = wb.active; f.title = "طيران الإماراتية"; f.sheet_view.rightToLeft = True
-    f.append(["الوجهة", "الاتجاه", "التاريخ", "أقل سعر", "أعلى سعر", "ملاحظة"])
+    f.append(["الوجهة", "الاتجاه", "التاريخ", "العملة", "أقل سعر", "أعلى سعر", "ملاحظة"])
     for ap in ROUTES:
         for leg, name in (("out", "الذهاب"), ("back", "العودة")):
             r = res["flights"].get(f"{ap}_{leg}", {})
-            f.append([ap, name, r.get("day"), r.get("lowest"), r.get("highest"), r.get("note", "")])
+            f.append([ap, name, r.get("day"), r.get("currency"), r.get("lowest"), r.get("highest"), r.get("note", "")])
     h = wb.create_sheet("الإماراتية للعطلات"); h.sheet_view.rightToLeft = True
     h.append(["الصف", "المدينة", "الفندق", "الدخول", "الخروج", "الإجمالي (درهم)", "ملاحظة"])
     s, line = wb.create_sheet("لقطات"), 1

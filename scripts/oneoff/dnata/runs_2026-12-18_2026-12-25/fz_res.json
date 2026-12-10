@@ -87,5 +87,189 @@
     }
    ]
   }
+ },
+ "CMB": {
+  "airport": "CMB",
+  "out": {
+   "date": "2026-12-18",
+   "shifted_days": 0,
+   "lowest": 1061.0,
+   "highest": 1061.0,
+   "flights": [
+    {
+     "flight": "FZ 579",
+     "dep": "2026-12-18T02:15:00",
+     "from": 1061.0,
+     "route": "DXB-CMB"
+    },
+    {
+     "flight": "FZ 549",
+     "dep": "2026-12-18T10:20:00",
+     "from": 1061.0,
+     "route": "DXB-CMB"
+    },
+    {
+     "flight": "FZ 569",
+     "dep": "2026-12-18T18:45:00",
+     "from": 1061.0,
+     "route": "DXB-CMB"
+    }
+   ]
+  },
+  "back": {
+   "date": "2026-12-25",
+   "shifted_days": 0,
+   "lowest": 989.0,
+   "highest": 989.0,
+   "flights": [
+    {
+     "flight": "FZ 570",
+     "dep": "2026-12-25T01:45:00",
+     "from": 989.0,
+     "route": "CMB-DXB"
+    },
+    {
+     "flight": "FZ 550",
+     "dep": "2026-12-25T17:20:00",
+     "from": 989.0,
+     "route": "CMB-DXB"
+    },
+    {
+     "flight": "FZ 580",
+     "dep": "2026-12-25T09:15:00",
+     "from": 989.0,
+     "route": "CMB-DXB"
+    }
+   ]
+  }
+ },
+ "IST": {
+  "airport": "IST",
+  "out": {
+   "date": "2026-12-18",
+   "shifted_days": 0,
+   "lowest": 1242.0,
+   "highest": 1942.0,
+   "flights": [
+    {
+     "flight": "FZ 755",
+     "dep": "2026-12-18T20:35:00",
+     "from": 1242.0,
+     "route": "DXB-IST"
+    },
+    {
+     "flight": "FZ 727",
+     "dep": "2026-12-18T13:20:00",
+     "from": 1942.0,
+     "route": "DXB-IST"
+    }
+   ]
+  },
+  "back": {
+   "date": "2026-12-25",
+   "shifted_days": 0,
+   "lowest": 800.0,
+   "highest": 1473.0,
+   "flights": [
+    {
+     "flight": "FZ 756",
+     "dep": "2026-12-25T01:55:00",
+     "from": 800.0,
+     "route": "IST-DXB"
+    },
+    {
+     "flight": "FZ 728",
+     "dep": "2026-12-25T18:35:00",
+     "from": 1473.0,
+     "route": "IST-DXB"
+    }
+   ]
+  }
+ },
+ "ALY": {
+  "airport": "ALY",
+  "out": {
+   "date": "2026-12-18",
+   "shifted_days": 0,
+   "lowest": 933.0,
+   "highest": 933.0,
+   "flights": [
+    {
+     "flight": "FZ 175",
+     "dep": "2026-12-18T19:10:00",
+     "from": 933.0,
+     "route": "DXB-ALY"
+    },
+    {
+     "flight": "FZ 185",
+     "dep": "2026-12-18T08:00:00",
+     "from": 933.0,
+     "route": "DXB-ALY"
+    }
+   ]
+  },
+  "back": {
+   "date": "2026-12-25",
+   "shifted_days": 0,
+   "lowest": 948.0,
+   "highest": 948.0,
+   "flights": [
+    {
+     "flight": "FZ 176",
+     "dep": "2026-12-25T22:45:00",
+     "from": 948.0,
+     "route": "ALY-DXB"
+    },
+    {
+     "flight": "FZ 186",
+     "dep": "2026-12-25T11:35:00",
+     "from": 948.0,
+     "route": "ALY-DXB"
+    }
+   ]
+  }
+ },
+ "AMM": {
+  "airport": "AMM",
+  "out": {
+   "date": "2026-12-18",
+   "shifted_days": 0,
+   "lowest": 705.0,
+   "highest": 855.0,
+   "flights": [
+    {
+     "flight": "FZ 147",
+     "dep": "2026-12-18T07:00:00",
+     "from": 705.0,
+     "route": "DXB-AMM"
+    },
+    {
+     "flight": "FZ 143",
+     "dep": "2026-12-18T19:30:00",
+     "from": 855.0,
+     "route": "DXB-AMM"
+    }
+   ]
+  },
+  "back": {
+   "date": "2026-12-25",
+   "shifted_days": 0,
+   "lowest": 891.0,
+   "highest": 891.0,
+   "flights": [
+    {
+     "flight": "FZ 148",
+     "dep": "2026-12-25T10:55:00",
+     "from": 891.0,
+     "route": "AMM-DXB"
+    },
+    {
+     "flight": "FZ 144",
+     "dep": "2026-12-25T23:15:00",
+     "from": 891.0,
+     "route": "AMM-DXB"
+    }
+   ]
+  }
  }
 }

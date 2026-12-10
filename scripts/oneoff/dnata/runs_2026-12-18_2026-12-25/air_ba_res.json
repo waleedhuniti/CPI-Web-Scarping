@@ -1,0 +1,25 @@
+{
+ "LHR": {
+  "url": "https://www.britishairways.com/nx/b/airselect/en/are/book/search/?trip=return&departureDate=2026-12-18&returnDate=2026-12-25&from=DXB&to=LHR&travelClass=economy&adults=1&youngAdults=0&children=0&infants=0",
+  "currency": "AED",
+  "out_calendar": {
+   "2026-12-15": 2995,
+   "2026-12-16": 2185,
+   "2026-12-17": 2995,
+   "2026-12-18": 2945,
+   "2026-12-19": 2915,
+   "2026-12-20": 2095,
+   "2026-12-21": 1645
+  },
+  "out": {
+   "date": "2026-12-18",
+   "shifted_days": 0,
+   "lowest": 2945.0,
+   "highest": null,
+   "flights": [],
+   "source": "fare calendar (lowest fare of the day)"
+  },
+  "back": null,
+  "back_note": "return-leg prices load only after an outbound flight is selected; not reached"
+ }
+}

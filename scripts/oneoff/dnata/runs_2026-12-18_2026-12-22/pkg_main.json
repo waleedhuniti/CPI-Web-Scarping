@@ -234,5 +234,48 @@
   "flight": "EK0929 04:10 / EK0922 16:30",
   "flight_delta": 669.5,
   "total": 5202.1
+ },
+ "30": {
+  "row": 30,
+  "city": "Los Angeles",
+  "sheet_name": "Hilton Los Angeles Airport",
+  "destination": "Los Angeles, California, USA (28179)",
+  "board_rule": "Bed & Breakfast",
+  "hotel_found": "Hilton Los Angeles Airport Hotel",
+  "estab_id": "871463",
+  "stars": 4,
+  "board": "Bed And Breakfast",
+  "package_default": 10097,
+  "default_flight": "Delta Air Lines / Delta Air Lines / Delta Air Lines / Delta Air Lines / Delta Air Lines",
+  "flight": "EK0215 08:30 / EK0216 15:50",
+  "flight_delta": 1455.6,
+  "total": 11552.6
+ },
+ "31": {
+  "row": 31,
+  "city": "Los Angeles",
+  "sheet_name": "Luxe City Center",
+  "destination": "Los Angeles, California, USA (28179)",
+  "seen_names": [
+   "Luxe Sunset Boulevard Hotel"
+  ],
+  "board_rule": "cheapest (no B&B)",
+  "note": "hotel not found on dnata for these dates"
+ },
+ "32": {
+  "row": 32,
+  "city": "Los Angeles",
+  "sheet_name": "Intercontinental Los Angeles Downtown",
+  "destination": "Los Angeles, California, USA (28179)",
+  "board_rule": "Bed & Breakfast",
+  "hotel_found": "Intercontinental Los Angeles Downtown",
+  "estab_id": "7939094",
+  "stars": 5,
+  "board": "Bed And Breakfast",
+  "package_default": 13179,
+  "default_flight": "Delta Air Lines / Delta Air Lines / Delta Air Lines / Delta Air Lines / Delta Air Lines",
+  "flight": "EK0215 08:30 / EK0216 15:50",
+  "flight_delta": 1455.6,
+  "total": 14634.6
  }
 }

@@ -2,11 +2,11 @@
 economy fare (Saver/Value/Flex); lowest = cheapest flight, highest = dearest flight.
 Fills the rj.com search form, reads the booking engine's FlexPricerAvailability JSON.
 If a leg has no flight on its day, the next day is searched (noted as shifted_days).
-usage: xvfb-run -a python3 air_rj.py 2026-11-01 2026-11-06 air_rj_res.json AMM"""
+usage: python3 air_rj.py 2026-11-01 2026-11-06 air_rj_res.json AMM"""
 import asyncio, json, sys, datetime as dt
 from collections import defaultdict
 from playwright.async_api import async_playwright  # plain Playwright: no stealth fork (CLAUDE.md)
-EXE = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+import browser
 OUT_D, BACK_D, RES, DEST = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 def lbl(d): return d.strftime("%B ") + str(d.day) + d.strftime(", %Y")      # flatpickr aria-label
 async def search(ctx, out, back):
@@ -56,7 +56,7 @@ async def main():
     o0, b0 = dt.date.fromisoformat(OUT_D), dt.date.fromisoformat(BACK_D)
     res = {}
     async with async_playwright() as p:
-        ctx = await p.chromium.launch_persistent_context("/tmp/rjprof", headless=False, executable_path=EXE, no_viewport=True, locale="en-US")
+        ctx = await p.chromium.launch_persistent_context(browser.profile("rj"), headless=browser.headless(), **browser.launch_kwargs(), no_viewport=True, locale="en-US")
         r = {}
         for shift in range(3):                                   # shift the return day only if it has no flight
             legs = await search(ctx, o0, b0 + dt.timedelta(shift))

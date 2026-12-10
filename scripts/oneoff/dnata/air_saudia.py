@@ -2,10 +2,10 @@
 (the airline's own availability JSON, dapi.saudia.com/airsearch/search/air-bounds).
 lowest = cheapest flight, highest = dearest flight. Inbound prices come after selecting the cheapest
 outbound fare, as a user would. If a leg has no non-stop flight on its day, the next day is searched (noted).
-usage: xvfb-run -a python3 air_saudia.py OUT_YYYY-MM-DD BACK_YYYY-MM-DD res.json [AP=RUH]"""
+usage: python3 air_saudia.py OUT_YYYY-MM-DD BACK_YYYY-MM-DD res.json [AP=RUH]"""
 import asyncio, json, re, sys, os, datetime as dt
 from playwright.async_api import async_playwright  # plain Playwright: no stealth fork (CLAUDE.md)
-EXE = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+import browser
 OUT_D, BACK_D, RES = sys.argv[1:4]; AP = sys.argv[4] if len(sys.argv) > 4 else "RUH"
 CITY = {"RUH": "Riyadh"}
 def label(d):
@@ -73,7 +73,7 @@ async def main():
     out0, back0 = dt.date.fromisoformat(OUT_D), dt.date.fromisoformat(BACK_D)
     r = {}
     async with async_playwright() as p:
-        ctx = await p.chromium.launch_persistent_context("/tmp/svprof", headless=False, executable_path=EXE,
+        ctx = await p.chromium.launch_persistent_context(browser.profile("sv"), headless=browser.headless(), **browser.launch_kwargs(),
                                                          no_viewport=True, locale="en-US")
         pg = ctx.pages[0] if ctx.pages else await ctx.new_page()
         for shift in range(3):                               # next day(s) if a leg has no non-stop flight

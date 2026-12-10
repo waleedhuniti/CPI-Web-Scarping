@@ -2,9 +2,10 @@
 Per leg: each non-stop MS flight's cheapest economy fare; lowest = cheapest flight, highest = dearest flight.
 The search is started from the egyptair.com home form; the site's own air-bounds call is captured and replayed
 in the page for the return bound (and for the next day if a leg has no flight).
-usage: xvfb-run -a python3 air_egyptair.py 20261101 20261106 air_egyptair_res.json"""
+usage: python3 air_egyptair.py 20261101 20261106 air_egyptair_res.json"""
 import asyncio, json, sys, datetime as dt
 from playwright.async_api import async_playwright  # plain Playwright: no stealth fork (CLAUDE.md)
+import browser
 OUT_D, BACK_D, RES = sys.argv[1:4]
 DEST = ("Cairo", "CAI")
 P = "ctl00_PlaceHolderMain_ctl00_Switcher_HomePageBooking1_ctl00_"
@@ -24,8 +25,8 @@ def parse(js, frm, to):
 REPLAY = """async ([u, h, b]) => { const r = await fetch(u, {method: 'POST', headers: h, body: b}); return [r.status, await r.text()]; }"""
 async def main():
     async with async_playwright() as p:
-        ctx = await p.chromium.launch_persistent_context("/tmp/msprof", headless=False, no_viewport=True, locale="en-US",
-                                                         executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
+        ctx = await p.chromium.launch_persistent_context(browser.profile("ms"), headless=browser.headless(), no_viewport=True, locale="en-US",
+                                                         **browser.launch_kwargs())
         pg = ctx.pages[0]; cap = {}
         async def on(r):
             if r.url.endswith("/v2/search/air-bounds") and "req" not in cap:

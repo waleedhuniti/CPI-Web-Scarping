@@ -131,7 +131,7 @@ def main():
     out_d, back_d, dest = args[:3]
     aps = args[3:] or ROUTES
     out = json.load(open(dest, encoding="utf-8")) if os.path.exists(dest) else {}
-    with StealthySession(headless=False, real_chrome="--real-chrome" in sys.argv, timeout=120000, network_idle=True) as s:
+    with StealthySession(headless=False, real_chrome="--bundled-browser" not in sys.argv, timeout=120000, network_idle=True) as s:
         for ap in aps:
             if out.get(ap, {}).get("out") and out[ap].get("back"):
                 continue                                 # already done in an earlier run

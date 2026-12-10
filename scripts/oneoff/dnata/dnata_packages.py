@@ -3,6 +3,7 @@ Stay CHECKIN..CHECKOUT, 1 adult from DXB, Emirates non-stop both ways, Bed & Bre
 Runs in a headless browser (the site's own GraphQL calls, made from the page) and writes results JSON."""
 import asyncio, json, sys, re
 from playwright.async_api import async_playwright
+import browser
 import os
 CHECKIN, CHECKOUT = os.environ.get("CHECKIN", "2026-10-25"), os.environ.get("CHECKOUT", "2026-10-29")
 Q = json.load(open("queries.json"))
@@ -30,7 +31,7 @@ def norm(s): return re.sub(r"[^a-z0-9 ]", " ", (s or "").lower().replace("ö", "
 async def main():
     res = json.load(open(OUT)) if len(sys.argv) > 3 else {}
     async with async_playwright() as p:
-        b = await p.chromium.launch(headless=True, executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
+        b = await p.chromium.launch(headless=browser.headless(), **browser.launch_kwargs())
         ctx = await b.new_context(locale="en-US")
         pg = await ctx.new_page()
         await pg.goto("https://www.dnatatravel.com/", wait_until="domcontentloaded", timeout=90000)

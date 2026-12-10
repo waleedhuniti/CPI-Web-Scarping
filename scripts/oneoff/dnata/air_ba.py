@@ -5,17 +5,18 @@ Opens BA's own search deep link once, the way a visitor does, and records what t
 On 2026-10-26 the flight list came back as BA's "technical difficulties" information page for this server, so only the
 calendar's lowest fare is available; no highest fare and no return-leg prices (the return calendar loads only after an
 outbound flight is chosen).
-usage: xvfb-run -a python3 air_ba.py OUT_YYYY-MM-DD BACK_YYYY-MM-DD res.json"""
+usage: python3 air_ba.py OUT_YYYY-MM-DD BACK_YYYY-MM-DD res.json"""
 import asyncio, json, sys
 from playwright.async_api import async_playwright  # plain Playwright: no stealth fork (CLAUDE.md)
+import browser
 OUT_D, BACK_D, RES = sys.argv[1:4]
 URL = ("https://www.britishairways.com/nx/b/airselect/en/are/book/search/?trip=return"
        f"&departureDate={OUT_D}&returnDate={BACK_D}&from=DXB&to=LHR&travelClass=economy&adults=1&youngAdults=0&children=0&infants=0")
 async def main():
     got = {}
     async with async_playwright() as p:
-        ctx = await p.chromium.launch_persistent_context("/tmp/baprof", headless=False, no_viewport=True, locale="en-US",
-                                                         executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
+        ctx = await p.chromium.launch_persistent_context(browser.profile("ba"), headless=browser.headless(), no_viewport=True, locale="en-US",
+                                                         **browser.launch_kwargs())
         pg = ctx.pages[0]
         async def on(r):
             if "/bff/offer-flight/" in r.url:

@@ -16,7 +16,8 @@ import build_month_workbooks as B
 
 W = int(sys.argv[1]) - 1
 P_TPL, T_TPL, P_WEEK, T_WEEK, P_OUT, T_OUT, P_TITLE, T_TITLE = sys.argv[2:10]
-dec = lambda s: str(s).replace("نوفمبر", "ديسمبر")
+MONTH_LABEL = os.environ.get("MONTH_LABEL", "ديسمبر 2026")     # the month sheet's name, e.g. "يناير 2027"
+dec = lambda s: str(s)
 NOFILL = PatternFill()
 
 
@@ -35,7 +36,7 @@ def packages():
     if fresh:
         for sh in wb.worksheets[1:]:
             wb.remove(sh)
-        ws.title = "ديسمبر 2026"
+        ws.title = MONTH_LABEL
         for r in rows:
             for c in range(3, 11):
                 ws.cell(r, c).value = None; ws.cell(r, c).comment = None

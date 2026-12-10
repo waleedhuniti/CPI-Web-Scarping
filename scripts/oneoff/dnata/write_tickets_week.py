@@ -5,7 +5,9 @@ Results dir holds fz_res.json (fz_full.py) and air_<airline>_res.json; a missing
 import json, os, sys, datetime as dt, openpyxl
 from openpyxl.styles import Font, PatternFill
 SRC, RD, OUT, OUT_D, BACK_D = sys.argv[1:6]
-day = lambda s: f"{dt.date.fromisoformat(s).day} نوفمبر" if s[5:7] == "11" else s
+AR_MONTH = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو", 7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
+day = lambda s: f"{dt.date.fromisoformat(s).day} {AR_MONTH[dt.date.fromisoformat(s).month]}"
+MON = AR_MONTH[dt.date.fromisoformat(OUT_D).month]
 yellow = PatternFill("solid", fgColor="FFF2CC")
 def load(f, k):
     try:
@@ -52,7 +54,7 @@ det = wb.create_sheet("الرحلات"); det.sheet_view.rightToLeft = True
 det.append(["الشركة", "الوجهة", "الاتجاه", "التاريخ", "الرحلة", "الإقلاع", "أرخص سعر سياحي (درهم)"])
 # domestic sheet: flydubai (C-E) and Emirates (F-H, ek_fares.py, one one-way search per leg)
 src = wb["الطيران المحلى"]
-dom = wb.copy_worksheet(src); dom.title = f"محلي {dt.date.fromisoformat(OUT_D).day}-{dt.date.fromisoformat(BACK_D).day} نوفمبر"; dom.sheet_view.rightToLeft = src.sheet_view.rightToLeft
+dom = wb.copy_worksheet(src); dom.title = f"محلي {dt.date.fromisoformat(OUT_D).day}-{dt.date.fromisoformat(BACK_D).day} {MON}"; dom.sheet_view.rightToLeft = src.sheet_view.rightToLeft
 dom.cell(1, 3).value = title
 for r in range(4, dom.max_row + 1):
     for c in range(3, dom.max_column + 1):
@@ -92,7 +94,7 @@ FOREIGN = {
     "amman": ("الملكية الأردنية", "air_rj_res.json", "AMM", "زر البحث في موقع الملكية الأردنية لم يستجب في هذا السحب؛ لم يُسحب"),
 }
 src = wb["الطيران الاجنبى"]
-fo = wb.copy_worksheet(src); fo.title = f"أجنبي {dt.date.fromisoformat(OUT_D).day}-{dt.date.fromisoformat(BACK_D).day} نوفمبر"; fo.sheet_view.rightToLeft = src.sheet_view.rightToLeft
+fo = wb.copy_worksheet(src); fo.title = f"أجنبي {dt.date.fromisoformat(OUT_D).day}-{dt.date.fromisoformat(BACK_D).day} {MON}"; fo.sheet_view.rightToLeft = src.sheet_view.rightToLeft
 fo.cell(1, 2).value = title
 for r in range(3, 24):
     for c in range(3, fo.max_column + 1):

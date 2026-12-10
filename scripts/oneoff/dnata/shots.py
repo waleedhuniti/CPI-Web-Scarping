@@ -1,6 +1,7 @@
 """Screenshot of the final package page (Emirates non-stop selected) for every priced hotel of res file."""
 import asyncio, json, re, sys
 from playwright.async_api import async_playwright
+import browser
 import os
 CI, CO = os.environ.get("CHECKIN", "2026-11-01"), os.environ.get("CHECKOUT", "2026-11-04")
 res = json.load(open(sys.argv[1])); OUT = sys.argv[2]
@@ -89,7 +90,7 @@ async def one(ctx, v):
         await pg.close()
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(headless=True, executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
+        b = await p.chromium.launch(headless=browser.headless(), **browser.launch_kwargs())
         ctx = await b.new_context(locale="en-US", viewport={"width": 1300, "height": 1000})
         for k in sorted(res, key=int):
             v = res[k]

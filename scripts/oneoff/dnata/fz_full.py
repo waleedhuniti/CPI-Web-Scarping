@@ -3,10 +3,10 @@
 If a leg has no flight on its day, the next day is used (noted).
 The page's own flight-list call is refused for automated browsers; the same data comes back
 from the equivalent day-count path (/api/flights/01) called inside the loaded page.
-usage: xvfb-run -a python3 fz_full.py OUT_YYYYMMDD BACK_YYYYMMDD res.json AP [AP ...]"""
+usage: python3 fz_full.py OUT_YYYYMMDD BACK_YYYYMMDD res.json AP [AP ...]"""
 import asyncio, json, sys, datetime as dt
 from playwright.async_api import async_playwright  # plain Playwright: no stealth fork (CLAUDE.md)
-EXE = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+import browser
 OUT_D, BACK_D, RES, APS = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 FETCH = """async ([b])=>{const r=await fetch('/api/flights/01',{method:'POST',credentials:'include',
  headers:{'content-type':'application/json','accept':'application/json, text/plain, */*','appid':'DESKTOP'},body:b});
@@ -33,7 +33,7 @@ def leg(seg):
 async def main():
     res = json.load(open(RES)) if len(sys.argv) and __import__("os").path.exists(RES) else {}
     async with async_playwright() as p:
-        ctx = await p.chromium.launch_persistent_context("/tmp/fzprof", headless=False, executable_path=EXE,
+        ctx = await p.chromium.launch_persistent_context(browser.profile("fz"), headless=browser.headless(), **browser.launch_kwargs(),
                                                          no_viewport=True, locale="en-US")
         pg = ctx.pages[0] if ctx.pages else await ctx.new_page()
         for ap in APS:

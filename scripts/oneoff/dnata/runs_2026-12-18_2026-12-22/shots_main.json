@@ -1,0 +1,34 @@
+{
+ "4": {
+  "shown_total": 5508.0,
+  "flight_delta_shown": 1242.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/04_Radisson_Blu_Hotel_Istanbul_Sisli.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/3692611?sort=PRICE_LOWEST_FIRST&tripId=f8d7bf21-0cff-4003-bb32-3113032c5bb2&checkIn=2026-12-18&checkOut=2026-12-22&destIds=384&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "6": {
+  "shown_total": 4619.0,
+  "flight_delta_shown": 1242.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/06_Titanic_City_Taksim.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/740947?sort=PRICE_LOWEST_FIRST&tripId=8c6928d4-0f99-4a42-9236-dcb8a9d6bd25&checkIn=2026-12-18&checkOut=2026-12-22&destIds=384&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "7": {
+  "shown_total": 8875.0,
+  "flight_delta_shown": 329.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/07_DoubleTree_by_Hilton_London_Tower_of_Lon.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/2237703?sort=PRICE_LOWEST_FIRST&tripId=d124b0c6-d677-46ba-9ecf-a6b564f3b6bb&checkIn=2026-12-18&checkOut=2026-12-22&destIds=25943&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ },
+ "9": {
+  "shown_total": 8842.0,
+  "flight_delta_shown": 329.0,
+  "screenshot": "runs_2026-12-18_2026-12-22/shots/09_Hilton_London_Metropole.png",
+  "page_url": "https://www.dnatatravel.com/holidays/hotels/123600?sort=PRICE_LOWEST_FIRST&tripId=6e7a7e75-a7d0-4d0c-aca6-461b4176b2e6&checkIn=2026-12-18&checkOut=2026-12-22&destIds=25943&tripType=HOLIDAY&rooms.0.adults=1&depAirports=DXB&adults=1&cabin=1&dateSearchType=CHOOSE_DATE&priceDisplayMode=2&flightFilters.stop=0&flightFilters.airline=Emirates",
+  "nights_shown": 4,
+  "notice": null
+ }
+}

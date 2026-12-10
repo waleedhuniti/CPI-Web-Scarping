@@ -20,3 +20,6 @@ scripts/oneoff/dnata/ek_debug/
 
 
 data/state/
+
+# Excel files the PC runners write (sent to the user, like data/exports)
+scripts/oneoff/dnata/out/
